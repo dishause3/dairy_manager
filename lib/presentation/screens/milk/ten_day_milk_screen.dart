@@ -479,4 +479,67 @@ class _TenDayMilkScreenState extends ConsumerState<TenDayMilkScreen>
                 label: const Text('Save 10-Day Batch Records'),
                 onPressed: _isSaving ? null : _saveBatch,
               ),
-     
+                 ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BatchRowState {
+  final DateTime date;
+  final TextEditingController morningCtrl = TextEditingController();
+  final TextEditingController eveningCtrl = TextEditingController();
+  final TextEditingController priceCtrl;
+
+  _BatchRowState({required this.date, required String initialPrice})
+      : priceCtrl = TextEditingController(text: initialPrice);
+
+  BatchMilkEntryInput toInput() {
+    return BatchMilkEntryInput(
+      date: date,
+      morningLitres: double.tryParse(morningCtrl.text) ?? 0,
+      eveningLitres: double.tryParse(eveningCtrl.text) ?? 0,
+      pricePerLitre: double.tryParse(priceCtrl.text) ?? 0,
+    );
+  }
+
+  void dispose() {
+    morningCtrl.dispose();
+    eveningCtrl.dispose();
+    priceCtrl.dispose();
+  }
+}
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BatchRowState {
+  final DateTime date;
+  final TextEditingController morningCtrl = TextEditingController();
+  final TextEditingController eveningCtrl = TextEditingController();
+  final TextEditingController priceCtrl;
+
+  _BatchRowState({required this.date, required String initialPrice})
+      : priceCtrl = TextEditingController(text: initialPrice);
+
+  BatchMilkEntryInput toInput() {
+    return BatchMilkEntryInput(
+      date: date,
+      morningLitres: double.tryParse(morningCtrl.text) ?? 0,
+      eveningLitres: double.tryParse(eveningCtrl.text) ?? 0,
+      pricePerLitre: double.tryParse(priceCtrl.text) ?? 0,
+    );
+  }
+
+  void dispose() {
+    morningCtrl.dispose();
+    eveningCtrl.dispose();
+    priceCtrl.dispose();
+  }
+}
