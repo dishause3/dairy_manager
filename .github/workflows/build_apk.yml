@@ -29,6 +29,8 @@ jobs:
           flutter create --platforms=android .
           rm -f test/widget_test.dart
           sed -i -E 's/("org\.jetbrains\.kotlin\.android" version )"[^"]+"/\1"2.1.0"/' android/settings.gradle
+          sed -i -E 's/("com\.android\.application" version )"[^"]+"/\1"8.3.2"/' android/settings.gradle
+          sed -i -E 's/gradle-[0-9.]+-(all|bin)\.zip/gradle-8.4-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install Dependencies
         run: flutter pub get
@@ -49,4 +51,3 @@ jobs:
         with:
           name: DairyManager-APK
           path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-          
