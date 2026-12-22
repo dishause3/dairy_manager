@@ -25,7 +25,10 @@ jobs:
           channel: 'stable'
 
       - name: Ensure Android Platform Files Exist
-        run: flutter create --platforms=android . && rm -f test/widget_test.dart && rm -f test/widget_test.dart
+        run: |
+          flutter create --platforms=android .
+          rm -f test/widget_test.dart
+          sed -i -E 's/("org\.jetbrains\.kotlin\.android" version )"[^"]+"/\1"2.1.0"/' android/settings.gradle
 
       - name: Install Dependencies
         run: flutter pub get
@@ -46,3 +49,4 @@ jobs:
         with:
           name: DairyManager-APK
           path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          
